@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment
+.env
+!.env.example
+
+# Database
+db/*.db
+db/*.db-shm
+db/*.db-wal
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Raw data — Excel files are large and often confidential
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed + econ cache
+data/processed/*
+!data/processed/.gitkeep
+data/econ/cache/*
+!data/econ/cache/.gitkeep
+
+# Test artifacts
+.coverage
+.pytest_cache/
+htmlcov/
+coverage.xml
+*.cover
+
+# Node / frontend build artifacts
+ecoeye2/web/node_modules/
+ecoeye2/web/dist/
+ecoeye2/server/static/assets/
+ecoeye2/server/static/index.html
+ecoeye2/server/static/favicon.ico
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Claude Code internal
+.claude/
