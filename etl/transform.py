@@ -52,8 +52,10 @@ def _transform_wide_to_long(df: pd.DataFrame, value_name: str = "amount") -> pd.
     id_cols: list[str] = []
     date_cols: list[str] = []
     for c in df.columns:
+        # strip trailing time component SQLite sometimes adds: "2023-01-01 00:00:00"
+        c_clean = str(c).split(" ")[0].split("T")[0]
         try:
-            pd.Timestamp(c)
+            pd.Timestamp(c_clean)
             date_cols.append(c)
         except (ValueError, TypeError):
             id_cols.append(c)
