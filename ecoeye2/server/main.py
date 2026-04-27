@@ -53,6 +53,7 @@ _cors_origins_env = os.environ.get(
     "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
 )
 _cors_origins = [o.strip() for o in _cors_origins_env.split(",") if o.strip()]
+logger.info("CORS allowed origins: %s", _cors_origins)
 
 app.add_middleware(
     CORSMiddleware,
