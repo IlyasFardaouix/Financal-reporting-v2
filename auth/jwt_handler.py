@@ -11,8 +11,13 @@ from datetime import datetime, timedelta, UTC
 from jose import JWTError, jwt
 from auth.models import TokenData
 
-# Secret key — en production, définir ECOEYE2_JWT_SECRET dans .env
-JWT_SECRET = os.environ.get("ECOEYE2_JWT_SECRET", "changeme-in-production-use-random-32-chars")
+import logging as _logging
+_logger = _logging.getLogger(__name__)
+
+_DEFAULT_SECRET = "changeme-in-production-use-random-32-chars"
+JWT_SECRET = os.environ.get("ECOEYE2_JWT_SECRET", _DEFAULT_SECRET)
+if JWT_SECRET == _DEFAULT_SECRET:
+    _logger.warning("ECOEYE2_JWT_SECRET is not set — using insecure default. Set it in .env before deploying.")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_MINUTES = int(os.environ.get("ECOEYE2_JWT_EXPIRE_MINUTES", "480"))
 
